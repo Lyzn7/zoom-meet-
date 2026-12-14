@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f0f7ff" />
+    <meta name="description" content="Hitung mundur menuju meeting Zoom berikutnya." />
+    <title>Zoom Meeting Countdown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" id="main">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">✦</span><span id="eyebrow">WAKTUNYA BERSIAP</span></div>
+          <h1 id="title">Meeting Zoom <span class="gradient-text">belum tersedia</span></h1>
+          <p class="hero-subtitle" id="message">Link akan tersedia pada waktu yang telah ditentukan.</p>
+
+          <div class="countdown-wrap">
+            <p class="countdown-heading"><span class="pulse-dot"></span> Hitung mundur dimulai</p>
+            <div class="countdown" id="countdown" aria-label="Hitung mundur meeting">
+              <div class="time-value time-days"><strong id="days">0</strong><span>hari</span></div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-value time-hours"><strong id="hours">00</strong><span>jam</span></div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-value time-minutes"><strong id="minutes">00</strong><span>menit</span></div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-value time-seconds"><strong id="seconds">00</strong><span>detik</span></div>
+            </div>
+          </div>
+
+          <div class="meeting-panel">
+            <span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg></span>
+            <div class="meeting-detail"><span class="meeting-label">MEETING DIJADWALKAN</span><strong id="meetingTime">Minggu, 20 Desember 2026 pukul 08.00 WIB</strong></div>
+          </div>
+
+          <a id="zoomLink" class="zoom-link is-pending" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+            <span class="zoom-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg></span>
+            <span class="zoom-card-copy"><strong id="zoomCardTitle">Link Zoom belum tersedia</strong><small id="zoomCardMessage">Tautan akan aktif saat jadwal meeting dimulai.</small></span>
+            <span class="zoom-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </a>
+        </div>
+
+        <div class="hero-art" aria-label="Ilustrasi karakter meluncur dengan roket">
+          <div class="art-glow"></div>
+          <span class="sparkle sparkle-one" aria-hidden="true">✦</span><span class="sparkle sparkle-two" aria-hidden="true">✧</span><span class="sparkle sparkle-three" aria-hidden="true">✦</span>
+          <span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span>
+          <div class="art-card"><div id="rocketCharacter" class="lottie-character" role="img" aria-label="Karakter businessman terbang dengan roket">
+            <svg class="character-fallback" viewBox="0 0 320 250" role="presentation" aria-hidden="true">
+              <defs><linearGradient id="rocketBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="flame" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+              <circle cx="160" cy="126" r="102" fill="#eff6ff"/>
+              <g transform="rotate(34 185 125)"><path d="M184 27c-38 34-52 83-43 133l42 29 42-29c9-50-5-99-41-133Z" fill="url(#rocketBody)" stroke="#1d4ed8" stroke-width="4"/><circle cx="184" cy="97" r="20" fill="#dbeafe" stroke="#fff" stroke-width="6"/><path d="m143 139-27 32 36-8m55-24 27 32-36-8" fill="#8b5cf6" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round"/><path d="M163 183c-1 18 9 32 21 47 12-15 22-29 21-47l-21 11-21-11Z" fill="url(#flame)"/></g>
+              <path d="M93 129c-11-17-25-19-34-10 8 19 20 30 39 32m82-22c15-17 31-15 37-3-11 18-24 26-43 23" fill="#f6b28f" stroke="#e99a76" stroke-width="3" stroke-linecap="round"/>
+              <path d="m111 139 38-17 37 19-13 57h-57l-11-59Z" fill="#1e3a8a"/><path d="m144 126 11 10 10-9 12 62h-45l12-63Z" fill="#fff"/><path d="m152 136 7 6-4 26 9-2-6 19-9-20 8 2-5-25Z" fill="#38bdf8"/>
+              <path d="M122 84c0-23 15-38 36-38 22 0 36 15 36 38v20c0 21-15 37-36 37-21 0-36-16-36-37V84Z" fill="#f6b28f"/><path d="M120 87c-4-29 12-49 38-49 25 0 40 17 38 44-10-4-17-12-21-22-12 12-30 19-55 18Z" fill="#24324b"/><path d="M137 94h2m34 0h2" stroke="#24324b" stroke-width="5" stroke-linecap="round"/><path d="M148 112c7 7 17 7 24 0" fill="none" stroke="#c96f68" stroke-width="3" stroke-linecap="round"/>
+              <path d="m100 60 5-13m-21 28-13-4m163 25 13-5m-16-26 8-11" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div><div class="art-caption"><span class="caption-avatar">✦</span><span><strong>See you there!</strong><small>Siapkan dirimu untuk meeting</small></span></div></div>
+          <div class="floating-chip chip-top"><span class="chip-emoji">🚀</span><span>Ready for takeoff</span></div>
+          <div class="floating-chip chip-bottom"><span class="chip-status"></span><span>Semua siap!</span></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>Made for better meetings</span><span class="footer-sparkle">✦</span><span>Waktu mengikuti zona WIB</span></footer>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
