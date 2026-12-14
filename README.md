@@ -1,6 +1,6 @@
 # Website Redirect Meeting Zoom
 
-Website statis tanpa database. Sebelum waktu target, halaman menampilkan hitung mundur dan pesan belum tersedia. Setelah waktu target, halaman menampilkan pesan akses meeting dan tombol menuju room Zoom.
+Website statis untuk GitHub Pages. Sebelum waktu target, halaman menampilkan hitung mundur dan pesan belum tersedia. Saat target tercapai, halaman menampilkan tombol untuk masuk ke Zoom dan menyalin link.
 
 ## Konfigurasi
 
@@ -22,10 +22,15 @@ window.MEETING_CONFIG = {
 - `beforeTitle` dan `beforeMessage` muncul sebelum waktu target.
 - `availableTitle` dan `availableMessage` muncul saat atau sesudah waktu target.
 
-## Deploy ke Vercel
+## Dashboard admin
 
-1. Unggah folder proyek ke repository GitHub.
-2. Masuk ke Vercel dan pilih **Add New Project**.
-3. Pilih repository tersebut.
-4. Karena ini website statis, gunakan pengaturan framework **Other**.
-5. Deploy. Setiap perubahan pada `config.js` yang di-push ke branch utama akan otomatis redeploy.
+1. Buat fine-grained personal access token untuk repository ini dengan izin **Contents: Read and write**.
+2. Isi `token` pada `admin-config.js`.
+3. Buka halaman `/admin.html`, ubah jadwal atau link, lalu pilih **Simpan perubahan**.
+4. Dashboard membaca SHA terkini `config.js`, lalu mengirim update dan commit ke branch `main`. GitHub Pages menerbitkan perubahan dari branch tersebut.
+
+Dashboard hanya menyediakan form untuk mengubah `config.js`. Izin token berlaku untuk isi repository, bukan dibatasi ke satu file. GitHub Pages bersifat publik meski source repository privat; semua file frontend, termasuk `admin-config.js`, dapat diakses dari browser.
+
+## Deploy ke GitHub Pages
+
+Di pengaturan repository, buka **Settings → Pages**, pilih branch `main` dan folder root sebagai publishing source. Push ke branch tersebut akan memicu pembaruan Pages.

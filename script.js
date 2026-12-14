@@ -4,7 +4,12 @@ const title = document.getElementById("title");
 const message = document.getElementById("message");
 const eyebrow = document.getElementById("eyebrow");
 const countdown = document.getElementById("countdown");
+const zoomCard = document.getElementById("zoomCard");
 const zoomLink = document.getElementById("zoomLink");
+const zoomActions = document.getElementById("zoomActions");
+const copyZoomLink = document.getElementById("copyZoomLink");
+const copyLinkLabel = document.getElementById("copyLinkLabel");
+const copyFeedback = document.getElementById("copyFeedback");
 const meetingTime = document.getElementById("meetingTime");
 const zoomCardTitle = document.getElementById("zoomCardTitle");
 const zoomCardMessage = document.getElementById("zoomCardMessage");
@@ -14,6 +19,7 @@ const hoursEl = document.getElementById("hours");
 const minutesEl = document.getElementById("minutes");
 const secondsEl = document.getElementById("seconds");
 let currentState = null;
+let copyFeedbackTimer;
 
 function formatMeetingTime(value) {
   return new Intl.DateTimeFormat("id-ID", {
@@ -47,11 +53,9 @@ function setAvailable() {
   message.textContent = config.availableMessage;
   eyebrow.textContent = "Meeting aktif";
   countdown.hidden = true;
-  zoomLink.hidden = false;
+  zoomActions.hidden = false;
   zoomLink.href = config.zoomUrl;
-  zoomLink.removeAttribute("aria-disabled");
-  zoomLink.removeAttribute("tabindex");
-  zoomLink.classList.remove("is-pending");
+  zoomCard.classList.remove("is-pending");
   zoomCardTitle.textContent = "Akses Ruangan Zoom";
   zoomCardMessage.textContent = "Meeting sudah dimulai · klik untuk bergabung";
   meetingTime.textContent = `Meeting dimulai: ${formatMeetingTime(config.target)} WIB`;
@@ -64,11 +68,9 @@ function setUnavailable() {
   message.textContent = config.beforeMessage;
   eyebrow.textContent = "Waktu menuju meeting";
   countdown.hidden = false;
-  zoomLink.hidden = false;
+  zoomActions.hidden = true;
   zoomLink.removeAttribute("href");
-  zoomLink.setAttribute("aria-disabled", "true");
-  zoomLink.setAttribute("tabindex", "-1");
-  zoomLink.classList.add("is-pending");
+  zoomCard.classList.add("is-pending");
   zoomCardTitle.textContent = "Link Zoom belum tersedia";
   zoomCardMessage.textContent = "Tautan akan aktif saat jadwal meeting dimulai.";
   meetingTime.textContent = `Meeting dijadwalkan: ${formatMeetingTime(config.target)} WIB`;
@@ -82,7 +84,7 @@ function updateCountdown() {
     title.textContent = "Waktu meeting belum dapat dibaca";
     message.textContent = "Periksa format target di file config.js.";
     countdown.hidden = true;
-    zoomLink.hidden = true;
+    zoomCard.hidden = true;
     meetingTime.textContent = "";
     return;
   }
@@ -117,6 +119,51 @@ function setCountdownValue(element, value) {
   element.classList.add("tick");
 }
 
+async function copyMeetingLink() {
+  const link = config?.zoomUrl;
+  if (!link) return;
+
+  try {
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      } catch {
+        // Try the document copy fallback when clipboard permission is denied.
+      }
+    }
+
+    if (!copied && document.execCommand) {
+      const field = document.createElement("textarea");
+      field.value = link;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        copied = document.execCommand("copy");
+      } finally {
+        field.remove();
+      }
+    }
+    if (!copied) throw new Error("Clipboard is unavailable");
+
+    copyLinkLabel.textContent = "Link tersalin";
+    copyFeedback.textContent = "Link Zoom berhasil disalin.";
+  } catch (error) {
+    copyLinkLabel.textContent = "Coba salin lagi";
+    copyFeedback.textContent = "Link tidak bisa disalin otomatis di browser ini.";
+  }
+
+  window.clearTimeout(copyFeedbackTimer);
+  copyFeedbackTimer = window.setTimeout(() => {
+    copyLinkLabel.textContent = "Salin link";
+    copyFeedback.textContent = "";
+  }, 2400);
+}
+
 function loadCharacter() {
   const mount = document.getElementById("rocketCharacter");
   if (!mount || !window.lottie) return;
@@ -137,5 +184,6 @@ function loadCharacter() {
 
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
+copyZoomLink.addEventListener("click", copyMeetingLink);
 if (window.lottie) loadCharacter();
 else window.addEventListener("load", loadCharacter, { once: true });

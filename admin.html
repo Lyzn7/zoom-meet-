@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f0f7ff" />
+    <title>Admin Meeting | Zoom Countdown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <a class="admin-back" href="./index.html">← Kembali ke halaman countdown</a>
+      <section class="admin-card">
+        <div class="admin-heading">
+          <span class="admin-heading-icon" aria-hidden="true">⚙</span>
+          <div>
+            <p class="admin-eyebrow">PANEL PENGELOLAAN</p>
+            <h1>Pengaturan meeting</h1>
+            <p class="admin-intro">Perubahan akan disimpan ke GitHub dan diterapkan ke halaman countdown.</p>
+          </div>
+        </div>
+
+        <form id="adminForm" class="admin-form">
+          <label class="admin-field">
+            <span>Jadwal meeting <small>Waktu WIB</small></span>
+            <input id="target" name="target" type="datetime-local" required />
+          </label>
+          <label class="admin-field">
+            <span>Link Zoom</span>
+            <input id="zoomUrl" name="zoomUrl" type="url" placeholder="https://zoom.us/j/..." required />
+          </label>
+          <div class="admin-divider"><span>Pesan halaman</span></div>
+          <label class="admin-field">
+            <span>Judul sebelum meeting</span>
+            <input id="beforeTitle" name="beforeTitle" type="text" required />
+          </label>
+          <label class="admin-field">
+            <span>Pesan sebelum meeting</span>
+            <textarea id="beforeMessage" name="beforeMessage" rows="2" required></textarea>
+          </label>
+          <label class="admin-field">
+            <span>Judul saat meeting dimulai</span>
+            <input id="availableTitle" name="availableTitle" type="text" required />
+          </label>
+          <label class="admin-field">
+            <span>Pesan saat meeting dimulai</span>
+            <textarea id="availableMessage" name="availableMessage" rows="2" required></textarea>
+          </label>
+          <div class="admin-submit-row">
+            <p id="adminStatus" class="admin-status" role="status" aria-live="polite">Memuat konfigurasi…</p>
+            <button id="saveConfig" class="admin-save" type="submit" disabled>Simpan perubahan</button>
+          </div>
+        </form>
+      </section>
+      <p class="admin-note">Penyimpanan membuat commit baru pada repository GitHub.</p>
+    </main>
+    <script src="./config.js"></script>
+    <script src="./admin-config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

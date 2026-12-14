@@ -122,7 +122,48 @@ h1{max-width:630px;margin:0;color:#172554;font-size:clamp(44px,5.4vw,70px);font-
 .lottie-character{position:relative}
 .lottie-character .character-fallback{position:absolute;inset:0;z-index:1;transition:opacity .2s ease}
 .lottie-character.lottie-ready .character-fallback{opacity:0;pointer-events:none}
-.zoom-link.is-pending{cursor:default;border-color:#dbeafe;background:linear-gradient(115deg,#ffffffed,#f4f8ff);box-shadow:0 9px 22px #2563eb0c,inset 0 0 0 1px #fff}
-.zoom-link.is-pending:hover{transform:none;border-color:#dbeafe;background:linear-gradient(115deg,#ffffffed,#f4f8ff);box-shadow:0 9px 22px #2563eb0c,inset 0 0 0 1px #fff}
-.zoom-link.is-pending .zoom-card-icon{background:#eaf2ff;color:#2563eb;box-shadow:none}
-.zoom-link.is-pending .zoom-card-arrow{background:#f1f5f9;color:#94a3b8;transform:none}
+.zoom-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px 14px;width:min(510px,100%);margin-top:14px;padding:15px 16px;border:1px solid #bfdbfe;border-radius:20px;background:linear-gradient(115deg,#fff,#f2f8ff);box-shadow:0 14px 30px #2563eb16,inset 0 0 0 1px #fff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.zoom-card-icon{grid-column:1;grid-row:1;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#2563eb,#38bdf8);color:#fff;box-shadow:0 8px 16px #2563eb30}
+.zoom-card-icon svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zoom-card-copy{grid-column:2;grid-row:1;display:grid;gap:4px;min-width:0}
+.zoom-card-copy strong{font-size:15px;font-weight:800}
+.zoom-card-copy small{color:#64748b;font-size:11px;font-weight:500;line-height:1.35}
+.zoom-card.is-pending{border-color:#dbeafe;background:linear-gradient(115deg,#ffffffed,#f4f8ff);box-shadow:0 9px 22px #2563eb0c,inset 0 0 0 1px #fff}
+.zoom-actions{grid-column:1/-1;display:flex;gap:9px}
+.zoom-actions[hidden]{display:none!important}
+.zoom-link,.copy-link{display:inline-flex;flex:1;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0;padding:10px 12px;border:0;border-radius:12px;font:700 12px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.zoom-link{background:linear-gradient(100deg,#2563eb,#38bdf8);color:#fff;box-shadow:0 7px 15px #2563eb25}
+.zoom-link:hover{transform:translateY(-2px);box-shadow:0 10px 20px #2563eb35}
+.zoom-link svg{width:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy-link{border:1px solid #dbeafe;background:#fff;color:#2563eb}
+.copy-link:hover{transform:translateY(-2px);background:#eff6ff}
+.copy-link svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.copy-feedback{grid-column:1/-1;min-height:0;color:#059669;font-size:11px;font-weight:700}
+.copy-feedback:empty{display:none}
+@media(max-width:720px){.zoom-card{gap:10px 12px;margin-top:10px;padding:11px 12px;border-radius:17px}.zoom-card-icon{width:40px;height:40px;border-radius:13px}.zoom-card-copy strong{font-size:13px}.zoom-card-copy small{font-size:10px}.zoom-actions{gap:7px}.zoom-link,.copy-link{min-height:42px;padding:9px 7px;font-size:11px}.copy-feedback{font-size:10px}}
+.admin-page{min-height:100vh}
+.admin-shell{width:min(760px,100%);margin:auto;padding:28px 22px 38px}
+.admin-back{display:inline-flex;align-items:center;gap:7px;margin-bottom:19px;color:#2563eb;font-size:13px;font-weight:700;text-decoration:none}
+.admin-back:hover{text-decoration:underline}
+.admin-card{padding:clamp(20px,5vw,38px);border:1px solid #ffffffd9;border-radius:28px;background:#ffffffc9;box-shadow:0 24px 70px #1e3a8a12;backdrop-filter:blur(15px)}
+.admin-heading{display:flex;align-items:flex-start;gap:15px;margin-bottom:27px}
+.admin-heading-icon{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#dbeafe,#ede9fe);color:#2563eb;font-size:21px}
+.admin-eyebrow{margin:1px 0 6px;color:#2563eb;font-size:9px;font-weight:800;letter-spacing:.15em}
+.admin-heading h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.08;letter-spacing:-.05em}
+.admin-intro{margin:8px 0 0;color:#64748b;font-size:13px;line-height:1.5}
+.admin-form{display:grid;gap:16px}
+.admin-field{display:grid;gap:7px;color:#334155;font-size:12px;font-weight:700}
+.admin-field>span{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-field small{color:#94a3b8;font-size:10px;font-weight:600}
+.admin-field input,.admin-field textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid #dbeafe;border-radius:12px;outline:none;background:#fff;color:#172554;font:500 13px "DM Sans",sans-serif;transition:border-color .18s ease,box-shadow .18s ease}
+.admin-field textarea{min-height:74px;resize:vertical;line-height:1.5}
+.admin-field input:focus,.admin-field textarea:focus{border-color:#60a5fa;box-shadow:0 0 0 4px #dbeafe}
+.admin-divider{display:flex;align-items:center;gap:12px;margin:3px 0;color:#94a3b8;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.admin-divider:after{height:1px;flex:1;content:"";background:#e2e8f0}
+.admin-submit-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:3px}
+.admin-status{margin:0;color:#64748b;font-size:11px;line-height:1.5}
+.admin-status[data-state="success"]{color:#059669}.admin-status[data-state="error"]{color:#dc2626}
+.admin-save{min-height:46px;padding:0 19px;border:0;border-radius:13px;background:linear-gradient(100deg,#2563eb,#38bdf8);color:white;font:800 12px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 9px 18px #2563eb25;transition:transform .18s ease,opacity .18s ease}
+.admin-save:hover:not(:disabled){transform:translateY(-2px)}.admin-save:disabled{cursor:not-allowed;opacity:.48}
+.admin-note{margin:14px 4px 0;color:#94a3b8;font-size:10px;text-align:center}
+@media(max-width:520px){.admin-shell{padding:20px 14px}.admin-card{border-radius:22px}.admin-submit-row{align-items:stretch;flex-direction:column-reverse}.admin-save{width:100%}}
