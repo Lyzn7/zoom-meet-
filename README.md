@@ -24,12 +24,12 @@ window.MEETING_CONFIG = {
 
 ## Dashboard admin
 
-1. Buat fine-grained personal access token untuk repository ini dengan izin **Contents: Read and write**.
-2. Isi `token` pada `admin-config.js`.
-3. Buka halaman `/admin.html`, ubah jadwal atau link, lalu pilih **Simpan perubahan**.
+1. Setiap admin membuat fine-grained personal access token untuk repository ini dengan izin **Contents: Read and write**.
+2. Buka halaman `/admin.html`, masukkan token pada kolom **Token GitHub**, lalu ubah jadwal atau link.
+3. Pilih **Simpan perubahan**. Token hanya digunakan dari tab aktif dan tidak disimpan ke repository atau penyimpanan browser.
 4. Dashboard membaca SHA terkini `config.js`, lalu mengirim update dan commit ke branch `main`. GitHub Pages menerbitkan perubahan dari branch tersebut.
 
-Dashboard hanya menyediakan form untuk mengubah `config.js`. Izin token berlaku untuk isi repository, bukan dibatasi ke satu file. GitHub Pages bersifat publik meski source repository privat; semua file frontend, termasuk `admin-config.js`, dapat diakses dari browser.
+Dashboard hanya menyediakan form untuk mengubah `config.js`. Izin token berlaku untuk isi repository, bukan dibatasi ke satu file. GitHub Pages bersifat publik meski source repository privat; token yang dimasukkan tetap dapat terlihat di browser admin tersebut selama digunakan.
 
 ## Deploy ke GitHub Pages
 

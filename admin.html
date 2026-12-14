@@ -27,6 +27,14 @@
 
         <form id="adminForm" class="admin-form">
           <label class="admin-field">
+            <span>Token GitHub <small>Fine-grained PAT</small></span>
+            <span class="admin-token-wrap">
+              <input id="githubToken" name="githubToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tempel token GitHub di sini" required />
+              <button id="toggleToken" class="token-visibility" type="button" aria-pressed="false">Lihat</button>
+            </span>
+            <small class="admin-help">Gunakan token untuk repository ini dengan izin Contents: Read and write. Token hanya dipakai di tab ini dan tidak disimpan ke file.</small>
+          </label>
+          <label class="admin-field">
             <span>Jadwal meeting <small>Waktu WIB</small></span>
             <input id="target" name="target" type="datetime-local" required />
           </label>

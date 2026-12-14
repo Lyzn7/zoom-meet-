@@ -3,6 +3,8 @@ const meetingConfig = window.MEETING_CONFIG;
 const form = document.getElementById("adminForm");
 const statusEl = document.getElementById("adminStatus");
 const saveButton = document.getElementById("saveConfig");
+const tokenInput = document.getElementById("githubToken");
+const toggleToken = document.getElementById("toggleToken");
 
 function setStatus(message, state = "") {
   statusEl.textContent = message;
@@ -41,12 +43,8 @@ function populateForm() {
   setInput("availableTitle", meetingConfig.availableTitle);
   setInput("availableMessage", meetingConfig.availableMessage);
 
-  if (!adminConfig?.token || adminConfig.token.includes("PASTE_")) {
-    setStatus("Isi token GitHub di admin-config.js untuk mengaktifkan penyimpanan.", "error");
-    return;
-  }
-  saveButton.disabled = false;
-  setStatus("Konfigurasi siap diedit.", "success");
+  saveButton.disabled = !tokenInput.value.trim();
+  setStatus("Masukkan token GitHub milikmu untuk mengaktifkan penyimpanan.");
 }
 
 function encodeBase64Utf8(value) {
@@ -55,17 +53,17 @@ function encodeBase64Utf8(value) {
   return btoa(binary);
 }
 
-function githubHeaders() {
+function githubHeaders(token) {
   return {
     Accept: "application/vnd.github+json",
-    Authorization: `Bearer ${adminConfig.token}`,
+    Authorization: `Bearer ${token}`,
     "X-GitHub-Api-Version": "2026-03-10",
   };
 }
 
-async function readCurrentFile(apiUrl) {
+async function readCurrentFile(apiUrl, token) {
   const response = await fetch(`${apiUrl}?ref=${encodeURIComponent(adminConfig.branch)}`, {
-    headers: githubHeaders(),
+    headers: githubHeaders(token),
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || "Tidak dapat membaca file config.js dari GitHub.");
@@ -86,6 +84,11 @@ function buildConfigSource(values) {
 async function saveConfig(event) {
   event.preventDefault();
   if (!form.reportValidity()) return;
+  const token = tokenInput.value.trim();
+  if (!token) {
+    setStatus("Masukkan token GitHub terlebih dahulu.", "error");
+    return;
+  }
 
   const data = new FormData(form);
   const dateTime = data.get("target");
@@ -108,10 +111,10 @@ async function saveConfig(event) {
   setStatus("Menyimpan perubahan ke GitHub…");
 
   try {
-    const currentFile = await readCurrentFile(apiUrl);
+    const currentFile = await readCurrentFile(apiUrl, token);
     const response = await fetch(apiUrl, {
       method: "PUT",
-      headers: { ...githubHeaders(), "Content-Type": "application/json" },
+      headers: { ...githubHeaders(token), "Content-Type": "application/json" },
       body: JSON.stringify({
         message: "Update meeting configuration",
         content: encodeBase64Utf8(buildConfigSource(values)),
@@ -131,3 +134,17 @@ async function saveConfig(event) {
 
 populateForm();
 form.addEventListener("submit", saveConfig);
+tokenInput.addEventListener("input", () => {
+  saveButton.disabled = !tokenInput.value.trim();
+  if (tokenInput.value.trim()) setStatus("Token dimasukkan; siap menyimpan konfigurasi.", "success");
+  else setStatus("Masukkan token GitHub milikmu untuk mengaktifkan penyimpanan.");
+});
+toggleToken.addEventListener("click", () => {
+  const showToken = tokenInput.type === "password";
+  tokenInput.type = showToken ? "text" : "password";
+  toggleToken.textContent = showToken ? "Sembunyikan" : "Lihat";
+  toggleToken.setAttribute("aria-pressed", String(showToken));
+});
+window.addEventListener("pagehide", () => {
+  tokenInput.value = "";
+});
